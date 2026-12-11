@@ -1,0 +1,29 @@
+name: Artefact allowlist
+
+# Merchants install this module through Composer, which downloads
+# `git archive` of a release tag. This check archives the PR's HEAD the
+# same way and fails when the archive holds a top-level entry that
+# .release-allowlist does not name (TWO-27519). Fix it by adding an
+# export-ignore line to .gitattributes, or by naming the entry in
+# .release-allowlist if the shop needs it at runtime.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artefact-allowlist-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  artefact-allowlist:
+    name: artefact-allowlist
+    runs-on: ${{ vars.RUNNER_STANDARD }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: two-inc/actions-public/artefact-allowlist@main
+        with:
+          git-archive: true
