@@ -1,7 +1,16 @@
+# Anything tagged export-ignore is left out of `git archive`, which is what
+# Composer installs from a release tag. `.release-allowlist` names what may
+# ship; the artefact-allowlist workflow fails a PR whose archive holds
+# anything else. A leading "/" anchors an entry to the repo root.
+
 # Folders to ignore
 .git/ export-ignore
 .github/ export-ignore
 scripts/ export-ignore
+/.worktrees/ export-ignore
+/dev/ export-ignore
+/docs/ export-ignore
+/Test/ export-ignore
 
 # Files to ignore
 .distignore export-ignore
@@ -13,3 +22,17 @@ scripts/ export-ignore
 README.md export-ignore
 Makefile export-ignore
 CODEOWNERS export-ignore
+/.next-major export-ignore
+/.release-allowlist export-ignore
+/AGENTS.md export-ignore
+/CLAUDE.md export-ignore
+/bumpver.toml export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/phpstan.neon export-ignore
+/phpunit.xml export-ignore
+/phpunit.chain.xml export-ignore
+
+# Local-dev proxy setup: references internal infrastructure.
+/frpc.toml export-ignore
+/start-proxy.sh export-ignore
