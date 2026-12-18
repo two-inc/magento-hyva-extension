@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Two.inc All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Adds the Hyvä theme and Hyvä Checkout versions to the base module's
+         X-Two-Client-Metadata header (ABN-649). Global, not frontend: the
+         header goes on every server-side call, cron and admin included. -->
+    <type name="Two\Gateway\Service\Api\ClientMetadata">
+        <arguments>
+            <argument name="contributors" xsi:type="array">
+                <item name="hyva" xsi:type="object">Two\GatewayHyva\Model\ClientMetadataContributor</item>
+            </argument>
+        </arguments>
+    </type>
+</config>
