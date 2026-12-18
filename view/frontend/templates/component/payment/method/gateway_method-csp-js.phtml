@@ -427,16 +427,28 @@ $quoteDetails = json_encode(
      * pick or sole trader; restoring it would carry that company's number into
      * manual entry and onto the order. Such a record restores its name alone.
      *
+     * A stored number that cannot be an organisation number also restores the
+     * name alone (ABN-647), so the order intent never sends a company name as
+     * the KVK. It is the core module's rule (`isPlausibleCompanyNumber` in
+     * company-search.js): a `TWO:` reference passes; anything else needs a
+     * digit and must not be the company name itself.
+     *
      * @param {Object} record a role's stored record
      * @returns {{companyName: string, companyId: string, companyIdSource: string}}
      */
     window.twoGatewayRecordedCompany = window.twoGatewayRecordedCompany || function(record) {
         const data = record || {};
-        const manual = Boolean(data.manual_mode);
+        const name = data.company_name || '';
+        const id = String(data.company_id || '').trim();
+        const plausible = id !== '' && (
+            id.toUpperCase().indexOf('TWO:') === 0
+            || (/\d/.test(id) && id.toLowerCase() !== String(name).trim().toLowerCase())
+        );
+        const keepId = !data.manual_mode && plausible;
         return {
-            companyName: data.company_name || '',
-            companyId: manual ? '' : (data.company_id || ''),
-            companyIdSource: manual ? '' : (data.company_id_source || '')
+            companyName: name,
+            companyId: keepId ? (data.company_id || '') : '',
+            companyIdSource: keepId ? (data.company_id_source || '') : ''
         };
     };
 
