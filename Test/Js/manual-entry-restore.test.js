@@ -76,6 +76,38 @@ describe("what a stored record restores", () => {
       { companyName: "", companyId: "", companyIdSource: "" },
       "an empty record restores nothing",
     ],
+    [
+      {
+        company_name: "Acme Paint BV",
+        company_id: "Acme Paint BV",
+        company_id_source: "registry",
+        manual_mode: false,
+      },
+      { companyName: "Acme Paint BV", companyId: "", companyIdSource: "" },
+      "ABN-647: the company name stored as the number restores its name alone",
+    ],
+    [
+      {
+        company_name: "Acme Paint BV",
+        company_id: "Acme Paint",
+        company_id_source: "registry",
+      },
+      { companyName: "Acme Paint BV", companyId: "", companyIdSource: "" },
+      "ABN-647: a number with no digit restores its name alone",
+    ],
+    [
+      {
+        company_name: "Jan Jansen",
+        company_id: "TWO:abc",
+        company_id_source: "sole_trader",
+      },
+      {
+        companyName: "Jan Jansen",
+        companyId: "TWO:abc",
+        companyIdSource: "sole_trader",
+      },
+      "ABN-647: a TWO: reference is kept without a digit",
+    ],
   ])("%j restores %j (%s)", (record, expected, why) => {
     expect([why, window.twoGatewayRecordedCompany(record)]).toEqual([
       why,
